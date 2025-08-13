@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointments</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Page Heading */
+        header {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        /* Back Button */
+        .back-btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 14px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        .back-btn:hover {
+            background: #0056b3;
+        }
+
+        /* Form Container */
+        .form-container {
+            max-width: 700px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+            display: grid;
+            gap: 12px;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        }
+
+        .form-container input,
+        .form-container button {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .form-container button {
+            background: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .form-container button:hover {
+            background: #218838;
+        }
+
+        /* Table Styling */
+        table {
+            width: 90%;
+            margin: 30px auto;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.05);
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        /* Nav Bar Styling (same as patients.html) */
+        nav {
+            background: #333;
+            padding: 10px 0;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            margin: 0;
+            padding: 0;
+        }
+        nav ul li {
+            margin: 0 15px;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        nav ul li a.active, nav ul li a:hover {
+            text-decoration: underline;
+        }
+    </style>
+
+    <script>
+        function addAppointment() {
+            let table = document.getElementById("appointmentsTable").getElementsByTagName("tbody")[0];
+
+            let appointmentID = document.getElementById("appointmentID").value;
+            let patientName = document.getElementById("patientName").value;
+            let doctorName = document.getElementById("doctorName").value;
+            let date = document.getElementById("date").value;
+            let time = document.getElementById("time").value;
+
+            if (!appointmentID || !patientName || !doctorName || !date || !time) {
+                alert("Please fill all fields!");
+                return;
+            }
+
+            let newRow = table.insertRow();
+            newRow.insertCell(0).innerHTML = appointmentID;
+            newRow.insertCell(1).innerHTML = patientName;
+            newRow.insertCell(2).innerHTML = doctorName;
+            newRow.insertCell(3).innerHTML = date;
+            newRow.insertCell(4).innerHTML = time;
+
+            document.getElementById("appointmentID").value = "";
+            document.getElementById("patientName").value = "";
+            document.getElementById("doctorName").value = "";
+            document.getElementById("date").value = "";
+            document.getElementById("time").value = "";
+        }
+    </script>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <ul>
+            <li><a href="index.html">🏠 Home</a></li>
+            <li><a href="patients.html">🧑‍🤝‍🧑 Patients</a></li>
+            <li><a href="appointments.html" class="active">📅 Appointments</a></li>
+            <li><a href="doctors.html">👨‍⚕️ Doctors</a></li>
+        </ul>
+    </nav>
+
+    <!-- Page Header -->
+    <header>
+        <h1>Manage Appointments</h1>
+        <a href="index.html" class="back-btn">← Back to Home</a>
+    </header>
+
+    <!-- Form -->
+    <div class="form-container">
+        <input type="text" id="appointmentID" placeholder="Appointment ID">
+        <input type="text" id="patientName" placeholder="Patient Name">
+        <input type="text" id="doctorName" placeholder="Doctor Name">
+        <input type="date" id="date">
+        <input type="time" id="time">
+        <button onclick="addAppointment()">Add Appointment</button>
+    </div>
+
+    <!-- Table -->
+    <table id="appointmentsTable">
+        <thead>
+            <tr>
+                <th>Appointment ID</th>
+                <th>Patient Name</th>
+                <th>Doctor Name</th>
+                <th>Date</th>
+                <th>Time</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Dynamic data will appear here -->
+        </tbody>
+    </table>
+
+</body>
+</html>
